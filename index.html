@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lennox Benefits Solutions | Life Insurance &amp; Family Protection | Sahuarita, AZ</title>
+<meta name="description" content="Lennox Benefits Solutions — veteran owned and operated. Mark Lennox, U.S. Navy veteran and licensed independent insurance agent in Sahuarita, AZ. IULs, fixed indexed annuities, final expense, and mortgage protection. Free, no-pressure reviews. Office: 520-346-8889.">
+<style>
+  :root{
+    --navy:#0b2447; --navy2:#123058; --gold:#c9a227; --gold-soft:#e8cf7a;
+    --ink:#1c2733; --muted:#5a6a7a; --paper:#f7f5f0; --card:#ffffff; --line:#e3ded2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  h1,h2,h3,.btn,.nav-links a,.kicker{font-family:'Helvetica Neue',Arial,sans-serif}
+  a{color:var(--navy)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Top bar */
+  .topbar{background:var(--navy);color:#fff;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.86rem}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px;gap:12px;flex-wrap:wrap}
+  .topbar a{color:var(--gold-soft);text-decoration:none;font-weight:600}
+  .topbar .vet{letter-spacing:.04em;text-transform:uppercase;font-size:.74rem;color:#dbe4f0}
+
+  /* Nav */
+  header{background:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:10}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+  .brand{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:1.22rem;color:var(--navy);line-height:1.15}
+  .brand span{display:block;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:600}
+  .nav-links a:hover{color:var(--navy2)}
+  @media(max-width:720px){.nav-links a:not(.btn){display:none}}
+
+  .btn{display:inline-block;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;
+       padding:12px 22px;border-radius:6px;font-size:.98rem;border:2px solid var(--gold)}
+  .btn:hover{background:var(--gold-soft)}
+  .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:64px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+  .kicker{color:var(--gold-soft);text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:700;margin-bottom:14px}
+  .hero h1{font-size:2.55rem;line-height:1.15;margin-bottom:16px}
+  .hero p{font-size:1.13rem;color:#dbe4f0;max-width:34em;margin-bottom:26px}
+  .hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-photo{text-align:center}
+  .hero-photo img{width:100%;max-width:320px;border-radius:10px;border:4px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .hero-photo .cap{margin-top:10px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.85rem;color:#dbe4f0}
+  .tagline{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-style:italic;font-size:1.05rem;color:#fff}
+
+  /* Sections */
+  section{padding:56px 0}
+  h2{font-size:1.85rem;color:var(--navy);margin-bottom:10px}
+  .sub{color:var(--muted);max-width:44em;margin-bottom:30px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:580px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:22px}
+  .card h3{color:var(--navy);font-size:1.12rem;margin-bottom:8px}
+  .card p{font-size:.97rem;color:#37434f}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+  .step .n{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:1.6rem;color:var(--gold)}
+  .step h3{color:var(--navy);margin:6px 0 6px;font-size:1.08rem}
+
+  .about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .who{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .who span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:.85rem;font-weight:600;background:var(--paper);
+            border:1px solid var(--line);border-radius:20px;padding:6px 14px;color:var(--navy)}
+
+  /* Contact */
+  .contact{background:var(--navy);color:#fff}
+  .contact h2{color:#fff}
+  .contact .sub{color:#dbe4f0}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+  .contact a{color:var(--gold-soft)}
+  .contact .big{font-family:'Helvetica Neue',Arial,sans-serif;font-size:1.5rem;font-weight:800}
+  .contact ul{list-style:none}
+  .contact li{margin-bottom:10px}
+
+  footer{background:#081a36;color:#aebdd1;font-size:.85rem;padding:28px 0}
+  footer p{margin-bottom:10px;max-width:70em}
+  footer .fine{font-size:.76rem;color:#8496ad}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="vet">Veteran Owned &amp; Operated</div>
+    <div>Office: <a href="tel:+15203468889">520-346-8889</a> &nbsp;·&nbsp; <a href="mailto:mark@lennoxbenefitssolutions.com">mark@lennoxbenefitssolutions.com</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Lennox Benefits Solutions<span>Protect the family. Plan the future.</span></div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#how">How It Works</a>
+      <a href="#about">About Mark</a>
+      <a class="btn" href="tel:+15203468889">Call 520-346-8889</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Lennox Benefits Solutions — Sahuarita, Arizona</div>
+      <h1>Protection for your family, explained in plain English.</h1>
+      <p>I'm Mark Lennox — a U.S. Navy veteran and licensed independent insurance agent. I help families, truckers, 1099 workers, and small business owners protect what they've built and plan for what's next, with life insurance and annuity options built around real life, not sales talk.</p>
+      <div class="cta-row">
+        <a class="btn" href="tel:+15203468889">Call for a Free Review</a>
+        <a class="btn ghost" href="#services">See What I Do</a>
+      </div>
+      <div class="tagline">"It's never too late to protect your family and yourself."</div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/mark-lennox.jpg" alt="Mark Lennox, owner of Lennox Benefits Solutions">
+      <div class="cap">Mark Lennox — U.S. Navy Veteran · Owner, Lennox Benefits Solutions</div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What I can help you with</h2>
+    <p class="sub">Every conversation starts with your situation — what you have, what you owe, and who counts on you. Then we look at whether one of these tools fits. If it doesn't, I'll tell you that too.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Indexed Universal Life (IUL)</h3>
+        <p>Permanent life insurance with living benefits and cash value growth linked to a market index. Built for people who want protection that doesn't expire, and options later in life.</p>
+      </div>
+      <div class="card">
+        <h3>Fixed Indexed Annuities</h3>
+        <p>For retirement money you can't afford to gamble with. Index-linked growth potential with contract features designed around protecting your principal, and income options when you're ready.</p>
+      </div>
+      <div class="card">
+        <h3>Annuity &amp; Retirement Reviews</h3>
+        <p>Already have an annuity or an old 401(k)? I'll review what you have — fees, surrender dates, what it actually does — and tell you plainly whether it still fits or deserves a second look.</p>
+      </div>
+      <div class="card">
+        <h3>Child IUL</h3>
+        <p>A head start for kids and grandkids: permanent coverage started young, with cash value that can grow over a lifetime and options they'll thank you for later.</p>
+      </div>
+      <div class="card">
+        <h3>Final Expense</h3>
+        <p>A small, steady plan handled in advance, so your family remembers the good times instead of passing a hat or arguing over bills.</p>
+      </div>
+      <div class="card">
+        <h3>Mortgage Protection</h3>
+        <p>Coverage designed around your home loan, so if something happens to you, your family keeps the house — not the payment problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">No pressure, no jargon, no obligation. Three steps:</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>The Conversation</h3><p>We talk — by phone or in person. What are we solving for? Who are we protecting? What does the budget honestly look like?</p></div>
+      <div class="step"><div class="n">2</div><h3>The Review</h3><p>I lay out what fits and what it costs, in plain English — including the fine print. Costs, limits, and how the product actually works.</p></div>
+      <div class="step"><div class="n">3</div><h3>The Decision — Yours</h3><p>If it fits, we put it in place. If it doesn't, you keep the education and my number. Either way, you leave knowing more than when we started.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2>About Mark</h2>
+    <p style="max-width:46em">Mark Lennox is a U.S. Navy combat veteran and the owner of Lennox Benefits Solutions in Sahuarita, Arizona. As an independent agent, he works for his clients — not one insurance company — and shops across carriers to find the design that fits the family in front of him. His approach is simple: straight answers, the fine print up front, and a plan you'd still feel good about in twenty years.</p>
+    <div class="who">
+      <span>Families</span><span>Truckers</span><span>1099 &amp; Gig Workers</span><span>Shop Owners</span><span>Small Business Owners</span><span>Retirees &amp; Near-Retirees</span><span>Veterans</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Start with a free review</h2>
+    <p class="sub">Twenty minutes. Your questions, straight answers, and no pressure to buy anything — ever.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="big"><a href="tel:+15203468889" style="text-decoration:none">520-346-8889</a></div>
+        <p>Office line — call or text. Second line: <a href="tel:+15203768678">520-376-8678</a></p>
+      </div>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:mark@lennoxbenefitssolutions.com">mark@lennoxbenefitssolutions.com</a></li>
+        <li><strong>Office:</strong> 121 W. Camino Rancho Paloma, Sahuarita, AZ 85629</li>
+        <li><strong>Facebook:</strong> <a href="https://www.facebook.com/profile.php?id=61589332169902">Lennox Benefits Solutions</a></li>
+        <li><strong>Licensed in:</strong> Arizona · Maryland · Ohio · Texas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Lennox Benefits Solutions — veteran owned and operated. Mark Lennox is a U.S. Navy veteran and a licensed independent insurance agent (AZ resident license #22104165), serving clients in Arizona, Maryland, Ohio, and Texas.</p>
+    <p class="fine">This website is educational information about insurance products, not tax, legal, or financial advice. Insurance products are subject to eligibility, underwriting, terms, and conditions, which vary by carrier and state. Indexed products credit interest based on the performance of an external index, subject to caps, participation rates, and other contract features; cash value growth is not guaranteed, and policy loans and withdrawals can reduce benefits. Annuities are long-term products designed for retirement purposes and may include surrender charges for early withdrawal. Talk with Mark about your specific situation before making a decision.</p>
+  </div>
+</footer>
+
+</body>
+</html>
