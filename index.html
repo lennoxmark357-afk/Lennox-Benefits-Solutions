@@ -7,85 +7,138 @@
 <meta name="description" content="Lennox Benefits Solutions — veteran owned and operated. Mark Lennox, U.S. Navy veteran and licensed independent insurance agent serving clients in multiple states. IULs, fixed indexed annuities, final expense, and mortgage protection. Free, no-pressure reviews. Office: 520-346-8889.">
 <style>
   :root{
-    --navy:#0b2447; --navy2:#123058; --gold:#c9a227; --gold-soft:#e8cf7a;
-    --ink:#1c2733; --muted:#5a6a7a; --paper:#f7f5f0; --card:#ffffff; --line:#e3ded2;
+    --navy:#0b2447; --navy2:#14386b; --navy-deep:#071831;
+    --gold:#c9a227; --gold-hi:#e3c565; --gold-soft:#e8cf7a;
+    --ink:#1c2733; --muted:#5a6a7a; --paper:#f6f3ec; --card:#ffffff; --line:#e3ded2;
+    --shadow:0 10px 30px rgba(11,36,71,.10), 0 2px 6px rgba(11,36,71,.06);
+    --shadow-lg:0 22px 44px rgba(11,36,71,.16), 0 4px 10px rgba(11,36,71,.08);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);line-height:1.6}
-  h1,h2,h3,.btn,.nav-links a,.kicker{font-family:'Helvetica Neue',Arial,sans-serif}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);line-height:1.6;
+       background:var(--paper);
+       background-image:radial-gradient(rgba(201,162,39,.05) 1px, transparent 1px);
+       background-size:22px 22px}
+  h1,h2,h3,.btn,.nav-links a,.kicker,.eyebrow{font-family:'Helvetica Neue',Arial,sans-serif}
   a{color:var(--navy)}
+  ::selection{background:var(--gold);color:var(--navy)}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
   /* Top bar */
-  .topbar{background:var(--navy);color:#fff;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.86rem}
-  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px;gap:12px;flex-wrap:wrap}
+  .topbar{background:linear-gradient(90deg,var(--navy-deep),var(--navy) 55%,var(--navy2));color:#fff;
+          font-family:'Helvetica Neue',Arial,sans-serif;font-size:.86rem;border-bottom:2px solid var(--gold)}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px;gap:12px;flex-wrap:wrap}
   .topbar a{color:var(--gold-soft);text-decoration:none;font-weight:600}
-  .topbar .vet{letter-spacing:.04em;text-transform:uppercase;font-size:.74rem;color:#dbe4f0}
+  .topbar a:hover{color:#fff}
+  .topbar .vet{letter-spacing:.06em;text-transform:uppercase;font-size:.74rem;color:#dbe4f0;font-weight:700}
 
   /* Nav */
-  header{background:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:10}
+  header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px rgba(11,36,71,.10)}
   .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-  .brand{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:1.22rem;color:var(--navy);line-height:1.15}
-  .brand span{display:block;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .brand{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:1.26rem;color:var(--navy);line-height:1.15}
+  .brand span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
   .nav-links{display:flex;gap:22px;align-items:center}
   .nav-links a{text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:600}
-  .nav-links a:hover{color:var(--navy2)}
+  .nav-links a:hover{color:var(--gold)}
+  .anchor-mark{display:inline-flex;filter:drop-shadow(0 2px 3px rgba(11,36,71,.25))}
   @media(max-width:720px){.nav-links a:not(.btn){display:none}}
 
-  .btn{display:inline-block;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;
-       padding:12px 22px;border-radius:6px;font-size:.98rem;border:2px solid var(--gold)}
-  .btn:hover{background:var(--gold-soft)}
-  .btn.ghost{background:transparent;color:#fff;border-color:#fff}
-  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .btn{display:inline-block;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--navy);
+       text-decoration:none;font-weight:700;padding:13px 24px;border-radius:8px;font-size:.98rem;
+       border:1px solid #a8861b;box-shadow:0 6px 16px rgba(201,162,39,.35), inset 0 1px 0 rgba(255,255,255,.5);
+       transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(201,162,39,.45), inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:none}
+  .btn.ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
 
   /* Hero */
-  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:64px 0 56px}
-  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  .hero{position:relative;overflow:hidden;color:#fff;padding:74px 0 64px;
+        background:
+          radial-gradient(620px 340px at 88% -60px, rgba(201,162,39,.35), rgba(201,162,39,0) 70%),
+          radial-gradient(700px 500px at -10% 110%, rgba(20,56,107,.9), rgba(20,56,107,0) 70%),
+          linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 45%,var(--navy2) 100%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+        background:linear-gradient(90deg,var(--gold),var(--gold-soft),var(--gold))}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center;position:relative}
   @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
-  .kicker{color:var(--gold-soft);text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:700;margin-bottom:14px}
-  .hero h1{font-size:2.55rem;line-height:1.15;margin-bottom:16px}
-  .hero p{font-size:1.13rem;color:#dbe4f0;max-width:34em;margin-bottom:26px}
+  .kicker{color:var(--gold-soft);text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;font-weight:700;margin-bottom:16px;
+          display:flex;align-items:center;gap:12px}
+  .kicker::before{content:"";width:34px;height:2px;background:var(--gold)}
+  .hero h1{font-size:2.85rem;line-height:1.12;margin-bottom:18px;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+  .hero p{font-size:1.14rem;color:#dbe4f0;max-width:34em;margin-bottom:28px}
   .hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
   .hero-photo{text-align:center}
-  .hero-photo img{width:100%;max-width:320px;border-radius:10px;border:4px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.35)}
-  .hero-photo .cap{margin-top:10px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.85rem;color:#dbe4f0}
-  .tagline{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-style:italic;font-size:1.05rem;color:#fff}
+  .hero-photo img{width:100%;max-width:320px;border-radius:12px;border:4px solid var(--gold);
+        box-shadow:0 24px 48px rgba(0,0,0,.45), 0 0 0 8px rgba(201,162,39,.15)}
+  .hero-photo .cap{margin-top:12px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.85rem;color:#dbe4f0}
+  .tagline{margin-top:36px;padding:18px 20px;border-left:4px solid var(--gold);
+        background:rgba(255,255,255,.06);border-radius:0 8px 8px 0;
+        font-style:italic;font-size:1.08rem;color:#fff}
+
+  /* Trust strip */
+  .trust{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--navy);
+         font-family:'Helvetica Neue',Arial,sans-serif;box-shadow:0 8px 20px rgba(11,36,71,.12)}
+  .trust .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:13px;padding-bottom:13px}
+  .trust .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;letter-spacing:.01em}
+  .trust .t svg{flex:none}
 
   /* Sections */
-  section{padding:56px 0}
-  h2{font-size:1.85rem;color:var(--navy);margin-bottom:10px}
-  .sub{color:var(--muted);max-width:44em;margin-bottom:30px}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  section{padding:64px 0}
+  .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:.74rem;font-weight:800;margin-bottom:8px}
+  h2{font-size:1.95rem;color:var(--navy);margin-bottom:12px;position:relative;padding-bottom:12px}
+  h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:3px;border-radius:2px;
+        background:linear-gradient(90deg,var(--gold),var(--gold-soft))}
+  .contact h2::after{background:linear-gradient(90deg,var(--gold),var(--gold-soft))}
+  .sub{color:var(--muted);max-width:44em;margin-bottom:32px;font-size:1.02rem}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:580px){.cards{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:22px}
-  .card h3{color:var(--navy);font-size:1.12rem;margin-bottom:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:12px;
+        padding:26px 24px;box-shadow:var(--shadow);transition:transform .18s ease, box-shadow .18s ease}
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .card .icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+        background:radial-gradient(circle at 32% 30%, var(--gold-hi), var(--gold));
+        box-shadow:0 6px 14px rgba(201,162,39,.4), inset 0 1px 0 rgba(255,255,255,.6);margin-bottom:14px}
+  .card h3{color:var(--navy);font-size:1.13rem;margin-bottom:8px}
   .card p{font-size:.97rem;color:#37434f}
 
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   @media(max-width:820px){.steps{grid-template-columns:1fr}}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
-  .step .n{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:1.6rem;color:var(--gold)}
-  .step h3{color:var(--navy);margin:6px 0 6px;font-size:1.08rem}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 24px;box-shadow:var(--shadow)}
+  .step .n{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:1.25rem;color:var(--navy);
+        width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+        background:radial-gradient(circle at 32% 30%, var(--gold-hi), var(--gold));
+        box-shadow:0 6px 14px rgba(201,162,39,.4), inset 0 1px 0 rgba(255,255,255,.6)}
+  .step h3{color:var(--navy);margin:12px 0 6px;font-size:1.1rem}
 
   .about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .who{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .who span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:.85rem;font-weight:600;background:var(--paper);
-            border:1px solid var(--line);border-radius:20px;padding:6px 14px;color:var(--navy)}
+  .who{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .who span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:.85rem;font-weight:700;background:var(--navy);
+            border-radius:20px;padding:7px 15px;color:#fff;box-shadow:0 4px 10px rgba(11,36,71,.18)}
+  .who span:nth-child(odd){background:var(--navy2)}
 
   /* Contact */
-  .contact{background:var(--navy);color:#fff}
+  .contact{color:#fff;position:relative;
+        background:
+          radial-gradient(560px 300px at 92% -40px, rgba(201,162,39,.28), rgba(201,162,39,0) 70%),
+          linear-gradient(135deg,var(--navy-deep),var(--navy) 55%,var(--navy2))}
   .contact h2{color:#fff}
   .contact .sub{color:#dbe4f0}
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
   @media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
   .contact a{color:var(--gold-soft)}
-  .contact .big{font-family:'Helvetica Neue',Arial,sans-serif;font-size:1.5rem;font-weight:800}
+  .contact .big{font-family:'Helvetica Neue',Arial,sans-serif;font-size:1.6rem;font-weight:800;color:var(--gold-soft);
+        text-shadow:0 2px 10px rgba(0,0,0,.3)}
   .contact ul{list-style:none}
   .contact li{margin-bottom:10px}
+  .qr-card{margin:36px auto 0;max-width:300px;background:#fff;color:var(--navy);border-radius:14px;
+        padding:22px 20px 18px;text-align:center;box-shadow:0 22px 44px rgba(0,0,0,.35);
+        border-top:5px solid var(--gold)}
+  .qr-card img{width:180px;height:180px;display:block;margin:0 auto 12px}
+  .qr-card .qr-cap{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:1.05rem;color:var(--navy)}
+  .qr-card .qr-sub{font-family:'Helvetica Neue',Arial,sans-serif;font-size:.84rem;color:var(--muted);margin-top:4px;line-height:1.45}
 
-  footer{background:#081a36;color:#aebdd1;font-size:.85rem;padding:28px 0}
+  footer{background:var(--navy-deep);color:#aebdd1;font-size:.85rem;padding:30px 0;border-top:3px solid var(--gold)}
   footer p{margin-bottom:10px;max-width:70em}
   footer .fine{font-size:.76rem;color:#8496ad}
 </style>
@@ -131,32 +184,41 @@
   </div>
 </div>
 
+<div class="trust"><div class="wrap"><div class="t"><svg viewBox="0 0 24 24" width="16" height="16" fill="#0b2447" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg> Veteran Owned &amp; Operated</div><div class="t"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0b2447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Licensed Independent Agent</div><div class="t"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0b2447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Free, No-Pressure Reviews</div><div class="t"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0b2447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Serving Clients in AZ · MD · OH · TX</div></div></div>
+
 <section id="services">
   <div class="wrap">
+    <div class="eyebrow">Services</div>
     <h2>What I can help you with</h2>
     <p class="sub">Every conversation starts with your situation — what you have, what you owe, and who counts on you. Then we look at whether one of these tools fits. If it doesn't, I'll tell you that too.</p>
     <div class="cards">
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0b2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
         <h3>Indexed Universal Life (IUL)</h3>
         <p>Permanent life insurance with living benefits and cash value growth linked to a market index. Built for people who want protection that doesn't expire, and options later in life.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0b2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
         <h3>Fixed Indexed Annuities</h3>
         <p>For retirement money you can't afford to gamble with. Index-linked growth potential with contract features designed around protecting your principal, and income options when you're ready.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0b2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><polyline points="9 14 11 16 15 12"/></svg></div>
         <h3>Annuity &amp; Retirement Reviews</h3>
         <p>Already have an annuity or an old 401(k)? I'll review what you have — fees, surrender dates, what it actually does — and tell you plainly whether it still fits or deserves a second look.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0b2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c0-4-3-7-8-7 0 5 3 7 8 7z"/><path d="M12 12c0-4 3-6 8-6 0 4-3 6-8 6z"/></svg></div>
         <h3>Child IUL</h3>
         <p>A head start for kids and grandkids: permanent coverage started young, with cash value that can grow over a lifetime and options they'll thank you for later.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0b2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
         <h3>Final Expense</h3>
         <p>A small, steady plan handled in advance, so your family remembers the good times instead of passing a hat or arguing over bills.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0b2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
         <h3>Mortgage Protection</h3>
         <p>Coverage designed around your home loan, so if something happens to you, your family keeps the house — not the payment problem.</p>
       </div>
@@ -166,6 +228,7 @@
 
 <section id="how" style="padding-top:0">
   <div class="wrap">
+    <div class="eyebrow">The Process</div>
     <h2>How it works</h2>
     <p class="sub">No pressure, no jargon, no obligation. Three steps:</p>
     <div class="steps">
@@ -178,6 +241,7 @@
 
 <section id="about" class="about">
   <div class="wrap">
+    <div class="eyebrow">Your Agent</div>
     <h2>About Mark</h2>
     <p style="max-width:46em">Mark Lennox is a U.S. Navy combat veteran and the owner of Lennox Benefits Solutions. As an independent agent, he works for his clients — not one insurance company — and shops across carriers to find the design that fits the family in front of him. His approach is simple: straight answers, the fine print up front, and a plan you'd still feel good about in twenty years.</p>
     <div class="who">
@@ -188,6 +252,7 @@
 
 <section class="contact" id="contact">
   <div class="wrap">
+    <div class="eyebrow">Get Started</div>
     <h2>Start with a free review</h2>
     <p class="sub">Twenty minutes. Your questions, straight answers, and no pressure to buy anything — ever.</p>
     <div class="contact-grid">
@@ -202,7 +267,8 @@
         <li><strong>Licensed in:</strong> Arizona · Maryland · Ohio · Texas</li>
       </ul>
     </div>
-  </div>
+  <div class="qr-card"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABCwAAAQsCAIAAADVcJrHAAAsKUlEQVR4nO3ZzbHzuJIt0HdeaEg36ItMpi90g3P24I5uRfSnrK6sfRLUWmMGkPiVduDnvu//BwAAkPL/f7sAAADguwghAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAES9uhra9ndXU8u5zuPjN13zk+yroqueb57DikrNFcm1mFZz0rQz2GXFs1yx4t0ybd0rpq3XNCvevdOs+J9kRV17zEsIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAEPVKdnadR7K7Ftv+bmknOfauvipjr3zTVU+lna6aK1bczxVd8zOtr6Suvdql65x2jWva/Ey7WyqSd++Kknu1Ivm7s+K9mjyDK/4fS0ruHy8hAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQNTrtwv4q21/x/q6ziPWV2VclXqmzU+ynorkmiZ17Z+kaXu+q50Vz0XFinusS3JvdFnxtyBZ84pnsEvyjpq2N1a8o6ad5SQvIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAEDU67cL+BbXeSzX17a/W/qqtNMlWU9XX9P2RrLmrrVIrumKnjqup5p2LiqSe2zavVqRvHuT7UzbYyvujW/mJQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIev12Afw913l8/Gbb36P6qrQzTXKep/nmsT91P3eNq2vdk/snOfan7p+KaXfCtLWYdgYrkv8BnK/v5CUEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiHr9dgF/dZ3Hb5fwr9j298dvkmOv9FWpuaKrnWl7Y1o9XVZcr2TN085yRVc9yfnpWtOKZF9dpp2vaWcn+ftVqXnFszNtDqf11WVaPUleQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAICoV7KzbX8nu3ukyhxe5/HIdipWHFelnS5PXa+KFdddO89rJ2na/dNlxXVfcZ4rVvy9SK7XtDthGi8hAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQNTPfd+/XQN/w7a/W9q5zqOlnS7JcVX66pqfaX0lJffYU8c+7VxMM21cK94bFdPqmWbFe37aetlj38lLCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABD1c993S0Pb/v74zXUesXa6VOqp6Bp7sq9p7XTp2j/JvTptfpL1JE3bG8k7oWLFe+Op7axo2m+3Nc1YcX6m3ZnJvpI1ewkBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAol7Jzrb9Paqv6zxavukaV6WviuQ8d9WcHHtybyQl53DaXk2uRdf8JNupSLYz7exUTLtXV5znZM3T5jB5lpOSe2zavTrtfK24x7yEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFE/9323NLTt75Z2VnSdR6yvyjx31dPVV3JvJNciKbkWyf1TYVyZdiqm9TVNch92eep6rXgnVEyr+an32IpWnB8vIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAEDUz33fsc62/R3rq8t1Hi3tdI29Uk+lrxXH1WXF+ekybf9UdNUzbVxdVtzP09brqeOqmDbPK57BLtP24YpWPDvJdiqSc+glBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIh6dTW07e+P31zn0dJOl656Ku109ZWc5+S4pumquTI/FV31TFuLaffGtHV/quR6da1F8l6d1k7FtL5WtOLv6bT9PG1+ppl2b3gJAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKJeXQ1d5xFrZ9vfLe1UdLXTVXOlnS7Jvrp01TxtLZ5q2jx3nfeK5D02TXLdndPnSe6f5H+ALk/d8yv+XiT/+02bnwovIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAEDUq6uhbX+3tHOdR0s7FV01V3SNKzk/FZV6KvOc3D/JdZ92Lp469q6+Ku1MO4MV09ZiWj1duuqZNq4KNf/zvqaZ9n8s+T9q2m/lU/eqlxAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAg6ue+75aGtv398ZvrPFr6qqjUU9FVc1c9XZJrUdG1f6ate0Xy7CTnx7j+uWl9VUw7O9Mk99g3n4su33yWn2ramq543rt4CQEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACiXsnOtv398ZvrPFr6qrRTqWfFmrvq6eor2c6KutYracV92GXaek2bny5d5z15tyT7euq6JyXvqGQ7K0ru1aeenRVr9hICAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARP3c9x3rbNvfLe1c5zGqr6TKuLpq7prDiuQ8d83htD02rZ6K5B6r6Fr3p67pU+tJmna+1PNnyb067XcnWfOK/7W6TNvzFV01ewkBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAol5dDW37u6upUVYcV6Xm6zxavqmo1LPiPFdU5nDa2Lv2T0XX/HS1k+yraw67dO3D5L1RMa2eaX2tKLk3kmfZHvvnkv9/uuYw+btTkfxt8hICAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARP3c993S0La/P35znUdLXxXJeip9VaxYz7R179I1hxVPneen1lzRtabfLHkfPvUMViTnZ5pvXveKp4592rimncHk2L2EAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFGv3y7gr7b9/fGb6zxifXXpqrnLtHq61iI5rkpflXF1jX3Fs9NVc3LsyXaS5yJ5H1Yk60nuwy7T7vCKafdPRbLmaXddxbR7Y9oem3ZOp9XjJQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIenU1dJ3HqHa6JOvZ9nesrxV1rUXXPE9br8r8TKu5S3LslXam3WMVyTmcdpa7xr7iGbRX/7mn3i0r7o1pd9SKkvvQSwgAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQ9XPfd0tD2/7++M11Hi19JU0bV6WeikrN08ZeseL8TKt5Wl9dpq3ptHtjWj0r6prD5DmtWHH/TKuny7R7PmnauJ76e5HkJQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIev12AX+17e9YX9d5tHxTqTnZTpeuvqatabKeLsl1r5i257vWdNr+6Zqfaftn2jwnJe/5aeciuQ+n3S1dVhxX8h6r9DWtnopp90ZXX15CAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgKhXV0PXeXQ11aJSz7a/A5X0qtQ8bS0qkuvVNT/T5rlrbyTb6dK1FiuOPWna/Ezbz9PW/al7Nble0/ZzlxXH9c17tWLaelV4CQEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACiXl0Nbfv74zfXebR8U9FVT1df0yTnp2JaPdN07bHkPFfaSZ6dFc9pRdeaTttjlXam3Rvf/JvyzVb831LhP8CfdZ3TaeNK8hICAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARL2SnW37O9ndR8l6uvq6zqOlnS6VcU2reUVdczhtz1fG9dR746l3woq++R7rGlfyjlpxLZL3Rte9mmxnxZorVhxXcn68hAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRr66GrvPoaipm298fv6mMq9LOiqaNK1lPcj9P22Nd56JrDqfdLcl7I7k3kn0lxz7tHqtI7vlp9+q0szPtPlxxP3eZ9luQ1LUPp/ESAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAES9uhra9ndLO9d5xPqqSPZVMW2ep63XNCuO/alrOm3PJ+e50lfStD3WNT/T1n2aab9fSV17I3mWV/yvlTzLyXamjauLlxAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAg6tXV0HUeLe1s+7ulr652ulTq6TJtXMl6VjRtfrr26rR9mOyr645KmlbPiuciue4rnq/k/4Quyf8b2pljxfM17Q6v8BICAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARL2SnW37++M313kEKqlbseZpknM4ra+krnoq89PV17T1Sp7lrnme1s4002p+6vmadk6nrfuK41rxbkne4Sv+fk07F15CAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgKhXV0Pb/v74zXUeXd3FTKu5Uk9lLZJ9dc1hV1/T9mqynhX387S+Vtw/yXa6JOuZdi66TNuHlXqmrUXyd2fF39Ok5P+fimnz0yU5Li8hAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQNTPfd+/XcPftu3v3y7hX3Gdx8dvKmOvtJPUtV5d40run+RaJOd5xTOYPF/Jdiqm1bziuWAt034HK5Jn55t/l7/ZtDvcSwgAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQ9frtAv4vrvP47RL+tm1/t3zTpdLXivNcYVzPUxl7157/5rPz1Duqq51peyw5h8maK1Y8p8l6po29y7Tz1WVaPV28hAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRr2Rn2/7++M11HoFK/qNST5eucVVq7hpXVzvT1jS5FpW+Vmyny7R6pvWV3Ktdpq1pxbR1T7aT9NQ9n/ytnNZX8vd9Ws3T9mpyLbp4CQEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACiXl0Nbfv74zfXebS006VST0Wy5qTk/HT11dVOl6698dQ9VtF1byTb6dK17ivW3GXa2Kf9DnZ56u/ptDOY3D8rrumK/1uSpo3LSwgAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQ9frtAqbb9vfHb67zaGmnItlXVztdkmtRaaeiq52KyrhWXNOK5DxXTNur0+a5q+Zp46qYVnPyTljxXq2YthYr/g467/+8ncq4pp0dLyEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABA1Ou3C/hN2/7++M11Hi3tVHT1Na2dFU2bn0pfXZJ9dc0zf7biWe5a92njmia5N6atxYr3z7Tf9xXb6ZKsZ9rZ6eIlBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIh6JTvb9vfHb67zaGmnYlpfXe0k57lrXNP2RpcV91hyDrtq5s+mnYuKFc/FtDuqq+Zpd8tT/wNM+12umLamyfmZtn8qpu0fLyEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABA1M99379dw79i298fv7nOY1RfyXa6dM1hRde4kute8dR6uiTPclLynFYk75ZpfXWZtldX/E2pSP6eruip/wEqvvm/34q8hAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRr66Gtv398ZvrPGLtVL6pqNTzVMn1SraTXNOufdgleS6S617Rte7JNZ029oqudU/2lVzTaWuRbKei6w6fdvdOuzOnzWHyv9+0sVdM+y/aNT9eQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAICoV1dD13l8/Gbb3y3tVHT11VVP0oo1V1TWNCm5V1c0bVxdd1RFsp1pd2aX5HqtKPmb2zXPK/7mfvMZnLZ/kvuwq50V76jkHvMSAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAET93Pf92zX8bdv+/vjNdR7L9VXRVc+0cSUl5zApue7T9k9yLZJ3S8WKd11y7CvOc8W0dZ92JyR985p2WXGPTTs70+anwksIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAEPX67QL+atvfo9q5zqOlnYqumiuS46qojL2r5ko709aiUk/y7HStxbRz+s3rXtG1N6adwS7T9nNXXyvusWntdEmOq2JaX/zZtP3sJQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIenU1tO3vrqY+us7j4zeVerra6VKpJ6lrDleU3GNJT61nxbWomHZHdZl2P6/Y17Q7Knm+utZiWjvTTNurXb55XNN4CQEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACiXl0NXefR0s62v1vaqdRT6atrXE/VNYfJ/dO1N7ok+0pKnuXkOX3qvZGs+anzk9zz3+ypvxcrjqur5uQ8T2uny4rr7iUEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiPq577uloW1/t7RznUdLO131dOkaV0Vl7E+d56RvnsPk2Ct92fN/lrx/KqzXnz11vaa1U/HN/2261qLLiueiYtreSM6zlxAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAg6ue+75aGtv398ZvrPFraSZpWc7KeaWOvmFZzpZ4uK57BafPTpWtcXWua9M3zPK2dLtPG9dTfuGlrWjGt5mn7MHlHdUmuqZcQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIOr12wX8W67zaGln298t7STrqfT1zeOatje6au4aV1c7Scn9PG3du0ybwxXvsYoV133FO6Fi2p63FmuZ9l+iS3IfegkBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAol5dDV3n8fGbbX/H+uqS7Kuia55XHFeXFecnKXlOp61F19in+eY1TdbcNa4Vfysrnvo/oWv/VNqZdr6m6do/yTVdca928RICAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARP3c9x3rbNvfsb4qrvP4+E2y5ko9FV01J+ena+xdVtyrFZVxTVuLLiuu6bT16qonOa4V57AiOc/T5rDiqee9y7T90+Wp9Tz1nHoJAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKJ+7vuOdbbt74/fXOfR0k6XSj0V02ruqqdrfiqm7Z+uvqbt+Yqn1kzGtPun65x2+eb5mbYWFSve89PWa9oeS5o2ruT58hICAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARP3c9/3bNfwrtv392yX8bdd5tLTTNfZp9VR01VwxbY9Vxj6t5qTk/Exbi+RZ7hq7dtaSnJ+KaedrxT224l5dseaKaf9tuurxEgIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABEvX67gN90nUesr21/x/pK6hrXtLWo1DOt5uRadM1hlxX3YUXXWiStuDemrXvFtDms6Kq5a02nnZ2K5LieenYqpp2v5Fokx+4lBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACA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QJQQAgAARAkhAABA1M9937HOtv398ZvrPJZrpyLZV0Wlnopp8zNtTSumzWGyr2Q7XabN4TTW9J+zx+ZI7sOK5NlZ8Q6ftp9XvMeSvIQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUa+uhrb9/fGb6zxa+kq2UxlX0rR57pqfrporVpzD5Px06dob085gRdeaTtsbK67FtHus0ldynldc06Rp+6ernWk1d/X11P284n+ACi8hAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQNSrq6HrPLqaGqVrXNv+bmmnq6+ucU2bn0o9yb5WtOL8JPd8RXIfVnTNz7RxddUzbVwVK56vaed0xbuuYtp6TTs7FdP24VP3qpcQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIOrV1dC2v7uaWs51Hi3tVOawq6+Krnqmjeupc7ii5N7omsPkeiX3akVyH3aNfVo7SdPu3oppd+a0OZx2Ble8w7tM2xtdkuPyEgIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABEvZKdXeeR7K7Ftr9b2qmMvauvikpfyZq76ukybd272knusYrkmib38zefnYrknu8a+7SzUzFt3bsk12LaPkx66ri6TPv9WpGXEAAAIEoIAQAAooQQAAAgSggBAACihBAAACBKCAEAAKKEEAAAIEoIAQAAooQQAAAgSggBAACihBAAACDq577vloa2/f3xm+s8Wtrp0lVPpZ2K5NiTps1zxbR6kp66DytWPMvTzlfytyD5mzLt94s/++b9PO1OqJh2R61oxXX3EgIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABEvX67AP6e6zw+frPt71g7FV3tdEmOKznPXSo1T9O1Fklde2Pa/llR197oamfF/fzN92Fy7Mm9+s31VEzbGxXT7g0vIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAEDU67cL+Bbb/v74zXUeLX11tdPVV9fYK+1UTKt5WjvJvZrsq8u0/VwxbQ4rknO44lo8tebkXp1Wz7R7I2nFs1yR/F+34p3gJQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIEkIAAIAoIQQAAIgSQgAAgCghBAAAiBJCAACAKCEEAACIev12AX91ncdvl/CvqIxr298t7VRU+lqxnWnznKxnxf2TPO9dNXf55rFXrLifp/VVkbzrKqbNT5dpvztJyd+4ab553Su8hAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRP/d9tzS07e+WdlZ0ncfHb7rmp9JXhXr+uUrNyb3RZcU1XXEtpo0rue4r3pkVK459Ws0VK65pl2+e54qn7vku034vvIQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUUIIAAAQJYQAAABRQggAABAlhAAAAFFCCAAAECWEAAAAUT/3ff92DQAAwBfxEgIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABECSEAAECUEAIAAEQJIQAAQJQQAgAARAkhAABAlBACAABE/Q86XXAGssPbSAAAAABJRU5ErkJggg==" alt="QR code — scan to save Mark Lennox's contact information"><div class="qr-cap">Scan to save my number</div><div class="qr-sub">Mark Lennox · Lennox Benefits Solutions<br>Office: 520-346-8889</div></div>
+    </div>
 </section>
 
 <footer>
