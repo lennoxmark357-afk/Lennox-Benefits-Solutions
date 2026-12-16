@@ -344,6 +344,99 @@
   .yt{position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#0b2447}
   .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
+
+<style id="pop-preview-style">
+/* ===== POP PREVIEW: design-only restyle layer (no content changes) ===== */
+:root{ --pop-glow:0 0 0 1px rgba(201,162,39,.55), 0 24px 54px rgba(11,36,71,.22), 0 10px 34px rgba(201,162,39,.28) }
+html{scroll-behavior:smooth}
+
+/* Sticky nav: deeper shadow once scrolled */
+header{transition:box-shadow .3s ease}
+header.scrolled{box-shadow:0 10px 30px rgba(11,36,71,.22)}
+.brand{font-size:1.38rem;letter-spacing:-.01em}
+
+/* Hero: more room, slow ambient drift, big bold type */
+.hero{padding:104px 0 88px;animation:heroDrift 16s ease-in-out infinite alternate}
+@keyframes heroDrift{
+  from{background-position:0 0,0 0,0 0}
+  to{background-position:60px -20px,-40px 30px,0 0}}
+.hero h1{font-size:clamp(3.05rem,6.4vw,4.55rem);line-height:1.04;letter-spacing:-.015em;
+  text-shadow:0 4px 22px rgba(0,0,0,.45), 0 0 42px rgba(201,162,39,.28)}
+.hero .kicker{font-size:.86rem;letter-spacing:.26em;text-shadow:0 0 14px rgba(201,162,39,.5)}
+.hero p{font-size:1.22rem;line-height:1.65}
+.hero .cta-row{gap:16px}
+.hero-photo img{animation:heroFloat 7s ease-in-out infinite;
+  box-shadow:0 30px 60px rgba(0,0,0,.5), 0 0 0 8px rgba(201,162,39,.18), 0 0 64px rgba(201,162,39,.4)}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.tagline{font-size:1.16rem;background:rgba(255,255,255,.08);backdrop-filter:blur(4px);
+  box-shadow:0 14px 34px rgba(0,0,0,.28), inset 0 0 0 1px rgba(201,162,39,.25)}
+
+/* Hero entrance */
+.hero .kicker,.hero h1,.hero p,.hero .cta-row,.hero .tagline,.hero-photo{animation:rise .95s cubic-bezier(.22,.61,.36,1) both}
+.hero h1{animation-delay:.08s}.hero p{animation-delay:.18s}.hero .cta-row{animation-delay:.28s}
+.hero-photo{animation-delay:.22s}.hero .tagline{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-photo{animation-name:rise}
+
+/* Buttons: bigger, glowing, sheen sweep */
+.btn{padding:16px 30px;font-size:1.04rem;border-radius:12px;position:relative;overflow:hidden;
+  box-shadow:0 10px 24px rgba(201,162,39,.45), 0 0 22px rgba(201,162,39,.25), inset 0 1px 0 rgba(255,255,255,.55)}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:skewX(-20deg);transition:left .65s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(201,162,39,.55), 0 0 34px rgba(201,162,39,.4), inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.ghost{box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.14);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+
+/* Trust strip: a touch larger */
+.trust .t{font-size:.99rem}
+
+/* Sections & headings */
+section{padding:86px 0}
+.eyebrow{font-size:.8rem;letter-spacing:.26em;
+  background:linear-gradient(90deg,var(--gold),#8a6d14);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(2.1rem,3.8vw,2.65rem);letter-spacing:-.01em}
+h2::after{width:88px;height:4px;box-shadow:0 2px 10px rgba(201,162,39,.55)}
+.sub{font-size:1.07rem}
+
+/* Cards: rounder, deeper lift + gold glow on hover */
+.card,.step,.video-card,.diagram{border-radius:18px}
+.card,.step,.video-card{transition:transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease, border-color .35s ease}
+.card:hover,.step:hover,.video-card:hover{transform:translateY(-10px);box-shadow:var(--pop-glow);border-color:var(--gold)}
+.card .icon,.step .n{transition:transform .35s ease}
+.card:hover .icon{transform:scale(1.14) rotate(-5deg)}
+.step:hover .n{transform:scale(1.12)}
+.card h3,.step h3{font-size:1.2rem}
+.videolink{transition:transform .35s ease, box-shadow .35s ease}
+.videolink:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(11,36,71,.3), 0 0 26px rgba(201,162,39,.3)}
+
+/* Audience chips */
+.who span{transition:transform .25s ease, box-shadow .25s ease}
+.who span:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(11,36,71,.3), 0 0 16px rgba(201,162,39,.35)}
+
+/* Contact band */
+.contact .big{font-size:2.05rem;
+  background:linear-gradient(90deg,var(--gold-hi),var(--gold-soft),var(--gold-hi));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.qr-card{transition:transform .35s ease, box-shadow .35s ease}
+.qr-card:hover{transform:translateY(-6px);box-shadow:0 30px 56px rgba(0,0,0,.42), 0 0 30px rgba(201,162,39,.35)}
+
+/* Chat button: gentle glow pulse */
+.chatbtn{animation:chatPulse 3.2s ease-in-out infinite}
+@keyframes chatPulse{0%,100%{box-shadow:0 12px 26px rgba(11,36,71,.3), 0 0 0 0 rgba(201,162,39,.45)}
+  50%{box-shadow:0 12px 26px rgba(11,36,71,.3), 0 0 0 9px rgba(201,162,39,0)}}
+
+/* Scroll reveal (classes added by the preview script below) */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
 
@@ -505,5 +598,36 @@
     Questions? Ask us
   </button>
 </div>
+
+<script>
+/* POP PREVIEW: scroll-reveal + sticky-nav shadow (design only, no content changes) */
+(function(){
+  var targets = document.querySelectorAll(
+    'section .eyebrow, section h2, section .sub, .card, .step, .video-card, .diagram,' +
+    ' .who span, .contact-grid > *, .qr-card, .carrierband .wrap, .faq details, .ctaband .row');
+  targets.forEach(function(el){ el.classList.add('rv'); });
+  document.querySelectorAll('.cards, .steps, .videos, .who').forEach(function(grid){
+    Array.prototype.forEach.call(grid.children, function(child, i){
+      child.style.transitionDelay = (i * 90) + 'ms';
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function(el){ io.observe(el); });
+  } else {
+    targets.forEach(function(el){ el.classList.add('in'); });
+  }
+  var header = document.querySelector('header');
+  if (header) {
+    addEventListener('scroll', function(){
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  }
+})();
+</script>
 </body>
 </html>
