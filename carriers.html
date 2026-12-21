@@ -502,7 +502,7 @@ footer{padding-bottom:120px}
 <div class="topbar">
   <div class="wrap">
     <div class="vet">Veteran Owned &amp; Operated</div>
-    <div>Office: <a href="tel:+15203468889">520-346-8889</a> &nbsp;·&nbsp; <a href="mailto:mark@lennoxbenefitssolutions.com">mark@lennoxbenefitssolutions.com</a></div>
+    <div>Office: <a href="tel:+15203468889">520-346-8889</a> <span class="topbar-email">&nbsp;·&nbsp; <a href="mailto:mark@lennoxbenefitssolutions.com">mark@lennoxbenefitssolutions.com</a></span></div>
   </div>
 </div>
 
@@ -510,7 +510,8 @@ footer{padding-bottom:120px}
 <header>
   <div class="wrap nav">
     <div class="brand">Lennox Benefits Solutions<span>Protect the family. Plan the future.</span></div>
-    <nav class="nav-links">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="site-nav">
       <a href="index.html">Home</a>
       <a href="iul.html">Indexed Universal Life</a>
       <a href="annuities.html">Annuities</a>
@@ -522,7 +523,7 @@ footer{padding-bottom:120px}
         <a class="btn hdr-btn" href="https://lennoxbenefitsolutions.zohobookings.com/4946576000000037009" target="_blank" rel="noopener">Book an Appointment</a>
         <a class="btn hdr-btn hdr-qualify" href="https://forms.zohopublic.com/marklennoxbenef1/form/LennoxBenefitsStartYourFreeReview/formperma/dqq-DR5B0GNV7WDyaRtN5rmOpQi4raGs9WLM3GIN9tA" target="_blank" rel="noopener">See If You Qualify</a>
       </span>
-      <a class="btn" href="tel:+15203468889">Call 520-346-8889</a>
+      <a class="btn" href="tel:+15203468889"><span class="call-word">Call </span>520-346-8889</a>
     </nav>
   </div>
 </header>
@@ -707,5 +708,121 @@ if (location.hash) { var t = document.querySelector(location.hash); if (t && t.t
 })();
 </script>
 <script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script><script id="zsiqscript" src="https://salesiq.zohopublic.com/widget?wc=siq2b387f6c95b1aa59839de213e32b7efb02666a5f83a8c5ede415e9c061b5f046" defer></script>
+
+<style id="mobile-fixes-2026-12-21">
+/* Mobile fixes 2026-12-21. Desktop: only the hamburger (hidden) and the
+   footer Privacy Policy link contrast change. Everything else is <=820px. */
+.nav-toggle{display:none}
+footer a[href="privacy.html"]{color:var(--gold-soft,#e7cf7a);font-size:.9375rem;font-weight:700}
+@media (max-width:820px){
+  html,body{overflow-x:clip}
+  img,figure,svg,video{max-width:100%}
+  p,li,td,th{overflow-wrap:break-word}
+  a[href^="mailto:"]{overflow-wrap:anywhere}
+  section[id],div[id],details[id]{scroll-margin-top:80px}
+
+  /* Utility bar: phone only, readable size */
+  .topbar{font-size:.8125rem}
+  .topbar .vet{font-size:.8125rem}
+  .topbar .wrap{padding-top:7px;padding-bottom:7px;gap:8px}
+  .topbar-email,.topbar-site{display:none}
+
+  /* Header: brand + Call + hamburger in one bar; nav behind the toggle.
+     display:contents lets the Call button stay in the bar while the
+     links and Book/Qualify buttons drop into the opened menu. */
+  .nav{flex-wrap:wrap;align-items:center;padding:8px 0;row-gap:0;column-gap:10px}
+  .brand{order:1;flex:1 1 auto;min-width:0;font-size:1rem;line-height:1.1;white-space:normal}
+  .brand span{display:none}
+  .nav-links{display:contents}
+  .nav-links>a.btn[href^="tel:"]{order:2;margin-left:auto;display:inline-flex;align-items:center;
+    min-height:44px;padding:10px 12px;font-size:.9rem;white-space:nowrap}
+  .call-word{display:none}
+  .nav-toggle{order:3;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:5px;width:44px;height:44px;padding:0;background:none;border:1px solid var(--line,#ddd3bd);
+    border-radius:10px;cursor:pointer;flex:none}
+  .nav-toggle span{display:block;width:20px;height:2px;background:var(--navy,#0b2447);
+    border-radius:2px;transition:transform .25s ease,opacity .25s ease}
+  header.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.nav-open .nav-toggle span:nth-child(2){opacity:0}
+  header.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-links>a:not(.btn),.nav-links .hdr-actions{display:none;order:4;width:100%}
+  header.nav-open .nav-links>a:not(.btn){display:flex;align-items:center;width:100%;
+    min-height:48px;padding:12px 10px;border-top:1px solid var(--line,#ddd3bd);
+    border-radius:0;font-size:1rem}
+  header.nav-open .nav-links .hdr-actions{display:flex;flex-direction:column;gap:10px;
+    width:100%;padding:12px 0 6px}
+  .hdr-actions .btn{display:flex;align-items:center;justify-content:center;min-height:48px}
+
+  /* Stack multi-column layouts */
+  .cards,.steps,.videos,.split,.contact-grid,.hero .wrap,.trig-grid,.carrier-grid{
+    grid-template-columns:1fr}
+  .cta-row,.row,.chest-actions{flex-direction:column;align-items:stretch}
+  .cta-row .btn,.row .btn,.chest-actions .btn{display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:48px;text-align:center}
+
+  /* Tap targets */
+  .more{display:inline-flex;align-items:center;min-height:44px;padding:10px 2px}
+  .chip{display:inline-flex;align-items:center;min-height:44px}
+  footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px}
+  .phone a{display:block;min-height:44px;padding:12px 0}
+  .carrier-card .btn{display:flex;align-items:center;justify-content:center;
+    min-height:48px;margin-top:6px}
+
+  /* Small text / contrast */
+  .eyebrow{font-size:.8125rem;background:linear-gradient(90deg,#8a6d14,#6e560e);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .chest-sec .eyebrow{background:none;color:var(--gold-soft,#e7cf7a);
+    -webkit-text-fill-color:var(--gold-soft,#e7cf7a)}
+  .kicker{font-size:.8125rem}
+  .phone .lbl,.lbl{font-size:.8125rem}
+  figcaption,.cap{font-size:.875rem}
+  footer .fine{font-size:.8125rem}
+
+  /* FAQ / accordion affordance */
+  .faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .faq summary::after{content:"+";flex:none;font-size:1.4rem;line-height:1;font-weight:800;
+    color:#8a6d14;transition:transform .25s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .trig-btn{min-height:48px;align-items:center}
+
+  /* Chat pill: icon-only circle, above the cookie-banner area */
+  .chatwrap{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .chatbtn{width:52px;height:52px;border-radius:50%;padding:0;gap:0;
+    justify-content:center;font-size:0}
+  .chatbtn svg{width:24px;height:24px;flex:none}
+
+  /* QR card cannot be scanned on the phone showing it */
+  .qr-card{display:none}
+
+  /* Hero + chest sizing */
+  .hero h1{font-size:clamp(2rem,9vw,2.6rem)}
+  .pagehero h1{font-size:clamp(1.9rem,8vw,2.4rem)}
+  .chest-btn{width:min(320px,90vw);margin-left:auto;margin-right:auto}
+  .chest-svg{width:100%;height:auto}
+  .diagram{padding:18px 14px}
+  .diagram p.cap{font-size:.9375rem}
+}
+</style>
+<script id="mobile-nav-toggle-2026-12-21">
+(function(){
+  var btn=document.querySelector('.nav-toggle');
+  if(!btn)return;
+  var header=btn.closest('header');
+  function setOpen(open){
+    header.classList.toggle('nav-open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  btn.addEventListener('click',function(){
+    setOpen(!header.classList.contains('nav-open'));
+  });
+  header.querySelectorAll('nav a').forEach(function(a){
+    a.addEventListener('click',function(){setOpen(false);});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')setOpen(false);
+  });
+})();
+</script>
 </body>
 </html>
