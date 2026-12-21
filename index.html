@@ -616,6 +616,26 @@ header .wrap{max-width:1260px}
 @media(min-width:721px) and (max-width:1280px){.nav-links{gap:8px}.nav-links a{padding:8px 7px;font-size:.9rem}.nav-links a.btn{padding:11px 14px}.nav-links a.hdr-btn{padding:7px 11px}}
 @media(min-width:721px) and (max-width:1080px){.nav{flex-wrap:wrap;row-gap:10px}.nav-links{flex-wrap:wrap}}
 </style>
+<style id="audit-fixes-2026-12-21">
+/* Audit fixes 2026-12-21: anchored sections clear the sticky header */
+section[id],div[id],details[id]{scroll-margin-top:110px}
+/* Header: keep brand, nav labels and call button on one line on desktop */
+@media(min-width:1025px){
+ header .wrap{max-width:1320px}
+ .brand{white-space:nowrap;flex:0 0 auto}
+ .nav-links{flex-wrap:nowrap}
+ .nav-links a{white-space:nowrap}
+ .nav-links a.btn{white-space:nowrap;flex:0 0 auto}
+}
+@media(min-width:1025px) and (max-width:1400px){
+ .nav-links{gap:6px}.nav-links a{padding:8px 6px;font-size:.88rem}
+ .nav-links a.btn{padding:10px 12px}.brand{font-size:1.05rem}
+}
+/* Keep chat launcher above the Zoho SalesIQ cookie banner */
+.chatwrap{z-index:2147483000 !important}
+body{padding-bottom:env(safe-area-inset-bottom)}
+footer{padding-bottom:120px}
+</style>
 </head>
 <body>
 
@@ -761,7 +781,7 @@ header .wrap{max-width:1260px}
 <section class="carrierband">
   <div class="wrap">
     <p class="cb-text"><strong>Ready for straight answers?</strong> Start a free 30-minute review at yourlbs.com — a few simple questions, and no pressure to buy anything.</p>
-    <a class="btn" href="https://forms.zoho.com/marklennoxbenef1/form/LennoxBenefitsStartYourFreeReview" target="_blank" rel="noopener">Start my free review →</a>
+    <a class="btn" href="https://forms.zohopublic.com/marklennoxbenef1/form/LennoxBenefitsStartYourFreeReview/formperma/dqq-DR5B0GNV7WDyaRtN5rmOpQi4raGs9WLM3GIN9tA" target="_blank" rel="noopener">Start my free review →</a>
   </div>
 </section>
 
@@ -796,7 +816,7 @@ header .wrap{max-width:1260px}
     <h2>Start with a free review</h2>
     <p class="sub">Thirty minutes. Your questions, straight answers, and no pressure to buy anything — ever.</p>
     <div class="cta-row" style="margin-bottom:32px">
-      <a class="btn" href="https://forms.zoho.com/marklennoxbenef1/form/LennoxBenefitsStartYourFreeReview" target="_blank" rel="noopener">Start my free review</a>
+      <a class="btn" href="https://forms.zohopublic.com/marklennoxbenef1/form/LennoxBenefitsStartYourFreeReview/formperma/dqq-DR5B0GNV7WDyaRtN5rmOpQi4raGs9WLM3GIN9tA" target="_blank" rel="noopener">Start my free review</a>
       <a class="btn ghost" href="https://lennoxbenefitsolutions.zohobookings.com/4946576000000037009" target="_blank" rel="noopener">Book 30 minutes</a>
       <a class="btn ghost" href="tel:+15203468889">Call 520-346-8889</a>
     </div>
@@ -834,9 +854,9 @@ header .wrap{max-width:1260px}
         <div class="chest-clip">
           <div class="chest-scroll">
             <h3>Open the chest &mdash; start your free 30-minute Protection Review</h3>
-            <p class="chest-sub">A few simple questions so Mark can pre-qualify accurate options for you &mdash; including date of birth, your state, and a tobacco yes/no. No SSN and no detailed medical history. Your information goes to Mark in Zoho, not a call center, and it is not sold or shared for marketing. It is shared with an insurance carrier only if you choose to apply.</p>
+            <p class="chest-sub">A few simple questions so Mark can pre-qualify accurate options for you &mdash; including your email and phone number so Mark can reply, plus date of birth, your state, and a tobacco yes/no. No SSN and no detailed medical history. Your information goes to Mark in Zoho, not a call center, and it is not sold or shared for marketing. It is shared with an insurance carrier only if you choose to apply.</p>
             <div class="chest-actions">
-              <a class="btn" href="https://forms.zoho.com/marklennoxbenef1/form/LennoxBenefitsStartYourFreeReview" target="_blank" rel="noopener">Start my free review</a>
+              <a class="btn" href="https://forms.zohopublic.com/marklennoxbenef1/form/LennoxBenefitsStartYourFreeReview/formperma/dqq-DR5B0GNV7WDyaRtN5rmOpQi4raGs9WLM3GIN9tA" target="_blank" rel="noopener">Start my free review</a>
               <a class="btn chest-call" href="https://lennoxbenefitsolutions.zohobookings.com/4946576000000037009" target="_blank" rel="noopener">Book 30 minutes</a>
               <a class="btn chest-call" href="tel:+15203468889">Call 520-346-8889</a>
             </div>
@@ -920,7 +940,7 @@ header .wrap{max-width:1260px}
     <p>Lennox Benefits Solutions — veteran owned and operated. Mark Lennox is a U.S. Navy veteran and a licensed independent insurance agent (AZ resident license #22104165), serving clients in Arizona, Maryland, Ohio, and Texas.</p>
     <p class="fine">This website is educational information about insurance products, not tax, legal, or financial advice. Insurance products are subject to eligibility, underwriting, terms, and conditions, which vary by carrier and state. Indexed products credit interest based on the performance of an external index, subject to caps, participation rates, and other contract features; cash value growth is not guaranteed, and policy loans and withdrawals can reduce benefits. Annuities are long-term products designed for retirement purposes and may include surrender charges for early withdrawal. Talk with Mark about your specific situation before making a decision.</p>
   </div>
-</footer>
+<p class="fine" style="text-align:center"><a href="privacy.html">Privacy Policy</a></p></footer>
 
 
 <div class="chatwrap">
@@ -937,7 +957,7 @@ header .wrap{max-width:1260px}
         <a class="chip" href="https://lennoxbenefitsolutions.zohobookings.com/4946576000000037009">How do I book a free review?</a>
       </div>
       <div class="cp-note">The answers live in the Learn section of this site. Anything personal goes to Mark himself — call the office at 520-346-8889, or book a free review and talk it through with him.</div>
-      <div class="cp-input"><a class="cp-cta" href="https://forms.zoho.com/marklennoxbenef1/form/LennoxBenefitsStartYourFreeReview" target="_blank" rel="noopener">Start my free review</a></div>
+      <div class="cp-input"><a class="cp-cta" href="https://forms.zohopublic.com/marklennoxbenef1/form/LennoxBenefitsStartYourFreeReview/formperma/dqq-DR5B0GNV7WDyaRtN5rmOpQi4raGs9WLM3GIN9tA" target="_blank" rel="noopener">Start my free review</a></div>
     </div>
   </div>
   <button class="chatbtn" type="button" onclick="var p=document.getElementById('chatPanel');p.hidden=!p.hidden">
